@@ -4,19 +4,19 @@ Projeto didático da disciplina de Compiladores voltado à implementação de um
 
 O desenvolvimento adota boas práticas de engenharia de software e está dividido em duas fases. A **Fase 1** (Front-End) está concluída e disponível neste repositório. A **Fase 2** (Interpretador) será desenvolvida em breve.
 
-## 🚀 Funcionalidades (Fase 1)
+## Funcionalidades
 
 - **Analisador Léxico (Scanner):** Lê o código-fonte, descarta espaços/comentários e tokeniza a entrada, registrando linha e coluna para tratamento preciso de erros.
 - **Analisador Sintático (Parser):** Implementação Preditiva Tabular Descendente Recursiva LL(1). Valida a sintaxe baseada em um token de *lookahead*.
 - **Construção da AST:** Gera uma Árvore Sintática Abstrata (Abstract Syntax Tree) em memória utilizando uma hierarquia de classes Orientada a Objetos em Java.
 - **Transformações de Gramática:** A gramática original sofreu **Fatoração à Esquerda** (comando `if-then-else`) e **Eliminação de Recursão à Esquerda** (expressões matemáticas) para adequação ao modelo LL(1).
 
-## 🛠️ Tecnologias Utilizadas
+## Tecnologias Utilizadas
 
 - **Java (JDK 8+)**: Linguagem principal para implementação das classes, scanner e parser.
 - **JFLAP**: (Modelagem teórica) Utilizado para modelagem de autômatos, verificação da gramática e extração dos conjuntos FIRST/FOLLOW (artefatos a serem incluídos no relatório final).
 
-## 📂 Estrutura do Projeto
+## Estrutura do Projeto
 
 * `TokenType.java`: Enumeração dos tokens aceitos pela MiniLang.
 * `Token.java`: Estrutura de dados contendo o lexema, tipo, linha e coluna.
@@ -29,7 +29,7 @@ O desenvolvimento adota boas práticas de engenharia de software e está dividid
 * `Docs/relatorio-entrega1.md`: Documentação da gramática, das transformações
   LL(1), dos conjuntos FIRST/FOLLOW, do parser e da AST.
 
-## ⚙️ Como Executar
+## Como Executar
 
 1. Clone o repositório:
    ```bash
@@ -48,16 +48,7 @@ Também é possível informar o arquivo a ser analisado:
 
 ```bash
 make run INPUT=tests/fatorial.minilang
-```
-
-O relatório acadêmico em PDF pode ser regenerado com:
-
-```bash
-python3 -m pip install --user -r requirements.txt
-make report
-```
-
-O script responsável pela geração está em `Docs/gerar_relatorio.py`.
+``
 
 Sem `make`, a compilação manual pode ser feita com:
 
@@ -79,10 +70,3 @@ make run INPUT=tests/maximo.minilang
 make run INPUT=tests/soma_ate_zero.minilang
 make run INPUT=tests/erro_sintatico.minilang
 ```
-
-## 🔜 Próximos Passos (Fase 2)
-
-- [ ] Tabela de Símbolos para variáveis globais.
-- [ ] Interpretador Semântico percorrendo a AST.
-- [ ] Tratamento de erros em tempo de execução (ex: divisão por zero).
-- [ ] Relatório Técnico final.
