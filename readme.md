@@ -48,7 +48,7 @@ Também é possível informar o arquivo a ser analisado:
 
 ```bash
 make run INPUT=tests/fatorial.minilang
-``
+```
 
 Sem `make`, a compilação manual pode ser feita com:
 
